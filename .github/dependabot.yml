@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # Bumps the pinned AppSurface release so this site canaries each public package version.
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: daily
+    groups:
+      appsurface:
+        patterns: ["ForgeTrust.*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

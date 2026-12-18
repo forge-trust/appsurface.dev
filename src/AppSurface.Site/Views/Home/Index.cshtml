@@ -1,0 +1,195 @@
+@model DocsReleaseCatalog
+@{
+    ViewData["Title"] = "AppSurface: .NET 10 building blocks your team and its agents can follow";
+    var recommended = Model.Recommended;
+    var docsLabel = recommended is null ? "latest release" : $"v{recommended.Version}";
+    var capabilities = SiteCapabilities.All;
+    var defaults = capabilities.Where(c => c.OnByDefault).ToArray();
+}
+
+<section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+        <div class="hero__copy">
+            <p class="eyebrow"><span class="dot" aria-hidden="true"></span>.NET 10 · adopt one capability at a time</p>
+            <h1>Conventions your agents can follow. <span class="grad">Evidence you can check.</span></h1>
+            <p class="lede">
+                AppSurface is a family of .NET 10 libraries and tools. Each one leaves behind code you own,
+                a working example to copy, and checks you can run. Write a convention down once in your
+                repository, and the next person or agent follows it.
+            </p>
+            <div class="hero__actions">
+                <a class="btn" href="/docs">Read the docs <span class="muted-inline">@docsLabel</span></a>
+                <button class="cmd" type="button" data-copy="dotnet add package ForgeTrust.AppSurface.Web" aria-label="Copy install command">
+                    <span class="cmd__prompt" aria-hidden="true">$</span>
+                    <code>dotnet add package ForgeTrust.AppSurface.Web</code>
+                    <span class="cmd__hint" data-copy-label>Copy</span>
+                </button>
+            </div>
+        </div>
+
+        <figure class="hero__card" aria-labelledby="hero-card-caption">
+            <div class="window">
+                <div class="window__bar"><span></span><span></span><span></span><b>Program.cs</b></div>
+<pre class="code"><code><span class="k">using</span> AppSurface.Site;
+<span class="k">using</span> ForgeTrust.AppSurface.Web;
+
+<span class="k">await</span> <span class="t">WebApp</span>&lt;<span class="t">SiteModule</span>&gt;.RunAsync(args);</code></pre>
+            </div>
+            <figcaption id="hero-card-caption">
+                That is the whole <code>Program.cs</code> for this site. The home page is ours.
+                Everything under <a href="/docs">/docs</a> comes from the
+                <code>AppSurfaceDocsWebModule</code> package. The site is exported to static files.
+            </figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="section" id="compose" aria-labelledby="compose-title">
+    <div class="wrap">
+        <header class="section__head">
+            <p class="eyebrow">Compose</p>
+            <h2 id="compose-title">Add a capability by adding a module.</h2>
+            <p class="section__lede">
+                A module gives startup code a home. Turn capabilities on and off below. The code updates as you go,
+                and it uses real package IDs and module types.
+            </p>
+        </header>
+
+        <div class="composer" data-composer>
+            <fieldset class="composer__picks">
+                <legend class="sr-only">Capabilities</legend>
+                @foreach (var cap in capabilities)
+                {
+                    <label class="pick">
+                        <input type="checkbox" name="cap" value="@cap.Key"
+                               data-package="@cap.Package" data-module="@cap.Module" data-ns="@cap.Namespace"
+                               checked="@cap.OnByDefault" disabled="@cap.Required" />
+                        <span class="pick__body">
+                            <span class="pick__title">@cap.Name @if (cap.PreviewOnly) { <span class="tag">preview</span> }</span>
+                            <span class="pick__desc">@cap.Description</span>
+                        </span>
+                    </label>
+                }
+            </fieldset>
+
+            <div class="composer__out window">
+                <div class="window__bar">
+                    <span></span><span></span><span></span>
+                    <div role="tablist" aria-label="Generated files" class="tabs">
+                        <button type="button" role="tab" aria-selected="true" aria-controls="out-module" id="tab-module">AppModule.cs</button>
+                        <button type="button" role="tab" aria-selected="false" aria-controls="out-csproj" id="tab-csproj" tabindex="-1">App.csproj</button>
+                    </div>
+                    <button type="button" class="window__copy" data-copy-panel aria-label="Copy the visible file"><span data-copy-label>Copy</span></button>
+                </div>
+                <pre class="code code--tall" role="tabpanel" id="out-module" aria-labelledby="tab-module" tabindex="0"><code data-out="module">@SiteCapabilities.RenderModule(defaults)</code></pre>
+                <pre class="code code--tall" role="tabpanel" id="out-csproj" aria-labelledby="tab-csproj" tabindex="0" hidden><code data-out="csproj">@SiteCapabilities.RenderProject(defaults)</code></pre>
+                <p class="composer__meta" aria-live="polite" data-composer-meta>@SiteCapabilities.Summary(defaults)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--tint" id="evidence" aria-labelledby="evidence-title">
+    <div class="wrap">
+        <header class="section__head">
+            <p class="eyebrow">Evidence</p>
+            <h2 id="evidence-title">Agents write code quickly. You still need to check it.</h2>
+            <p class="section__lede">
+                AppSurface tools produce output a reviewer can act on, whether that reviewer is a person or an agent.
+            </p>
+        </header>
+        <div class="cards">
+            <article class="card">
+                <span class="card__icon" aria-hidden="true">◎</span>
+                <h3>Coverage that points at the line</h3>
+                <p>
+                    When tests miss a changed line, the coverage gate reports its path and line number in JSON and
+                    Markdown. An agent can go to that line and write the test. You open the same line in review.
+                </p>
+                <a class="card__link" href="/docs/cli/forgetrust.appsurface.cli">appsurface coverage →</a>
+            </article>
+            <article class="card">
+                <span class="card__icon" aria-hidden="true">◇</span>
+                <h3>Checks chosen from what changed</h3>
+                <p>
+                    EvidenceHost explains which checks a change needs before you run them. AppSurface uses the same
+                    policy locally and in CI.
+                </p>
+                <a class="card__link" href="/docs/next">EvidenceHost in /docs/next →</a>
+            </article>
+            <article class="card">
+                <span class="card__icon" aria-hidden="true">▤</span>
+                <h3>Docs harvested from source</h3>
+                <p>
+                    Guides, package READMEs, and C# API reference come from the repository and are frozen per release.
+                    The docs on this site are AppSurface Docs rendering AppSurface.
+                </p>
+                <a class="card__link" href="/docs">Browse @docsLabel →</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="fast" aria-labelledby="fast-title">
+    <div class="wrap split">
+        <header class="section__head">
+            <p class="eyebrow">Static where it can be</p>
+            <h2 id="fast-title">An ASP.NET Core app, served as files.</h2>
+            <p class="section__lede">
+                This site is an MVC app with Razor views. <code>appsurface export</code> crawls it and writes
+                static HTML, so GitHub Pages serves it with no server and no SPA framework. These numbers are
+                measured by your browser for this page load.
+            </p>
+        </header>
+        <dl class="meter">
+            <div><dt>Requests</dt><dd data-perf="requests">—</dd></div>
+            <div><dt>Transferred</dt><dd data-perf="bytes">—</dd></div>
+            <div><dt>JavaScript</dt><dd data-perf="js">—</dd></div>
+            <div><dt>DOM ready</dt><dd data-perf="dcl">—</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="section section--tint" id="docs" aria-labelledby="docs-title">
+    <div class="wrap">
+        <header class="section__head">
+            <p class="eyebrow">Docs</p>
+            <h2 id="docs-title">Docs for the version you installed.</h2>
+            <p class="section__lede">
+                <a href="/docs">/docs</a> shows the latest stable release. Each published release keeps an exact,
+                checksum-pinned copy. Unreleased work on <code>main</code> is kept separate under
+                <a href="/docs/next">/docs/next</a>.
+            </p>
+        </header>
+        <ul class="versions">
+            @foreach (var release in Model.Releases.OrderByDescending(r => r.IsRecommended))
+            {
+                <li>
+                    <a href="/docs/v/@release.Version" class="version @(release.IsRecommended ? "version--current" : null)">
+                        <span class="version__num">v@(release.Version)</span>
+                        <span class="version__state">@(release.IsRecommended ? "Current · /docs" : release.IsPrerelease ? "Preview" : "Maintained")</span>
+                    </a>
+                </li>
+            }
+            <li>
+                <a href="/docs/next" class="version version--next">
+                    <span class="version__num">next</span>
+                    <span class="version__state">Unreleased · main</span>
+                </a>
+            </li>
+        </ul>
+        <p class="more"><a href="/docs/versions">Compare all versions →</a></p>
+    </div>
+</section>
+
+<section class="section cta">
+    <div class="wrap cta__inner">
+        <h2>Start with the piece you need.</h2>
+        <p class="section__lede">The package chooser lists what to install for each job and which packages are still in preview.</p>
+        <div class="hero__actions hero__actions--center">
+            <a class="btn" href="/docs/packages">Open the package chooser</a>
+            <a class="btn btn--ghost" href="https://github.com/forge-trust/AppSurface">View on GitHub</a>
+        </div>
+    </div>
+</section>

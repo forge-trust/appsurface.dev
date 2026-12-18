@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="@(ViewData["Description"] ?? "AppSurface is a family of .NET 10 libraries and tools you adopt one capability at a time.")" />
+    <meta name="theme-color" content="#0a0c10" />
+    <title>@ViewData["Title"]</title>
+    <link rel="icon" type="image/svg+xml" href="/branding/appsurface-site-icon.svg" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav">
+        <nav class="nav__inner wrap" aria-label="Primary">
+            <a class="wordmark" href="/" aria-label="AppSurface home">
+                <img src="/branding/appsurface-site-icon.svg" alt="" width="24" height="24" />
+                <span>App<em>Surface</em></span>
+            </a>
+            <div class="nav__links">
+                <a href="#compose">Compose</a>
+                <a href="#evidence">Evidence</a>
+                <a href="#docs">Docs</a>
+                <a class="nav__gh" href="https://github.com/forge-trust/AppSurface">GitHub</a>
+                <a class="btn btn--small" href="/docs">Read the docs</a>
+            </div>
+        </nav>
+    </header>
+    <main id="main">
+        @RenderBody()
+    </main>
+    <footer class="footer">
+        <div class="wrap footer__inner">
+            <div>
+                <a class="wordmark" href="/"><img src="/branding/appsurface-site-icon.svg" alt="" width="20" height="20" /><span>App<em>Surface</em></span></a>
+                <p class="muted">Built by Forge Trust. This site is an AppSurface app, exported to static files.</p>
+            </div>
+            <ul class="footer__links">
+                <li><a href="/docs">Docs</a></li>
+                <li><a href="/docs/versions">All versions</a></li>
+                <li><a href="https://github.com/forge-trust/AppSurface">GitHub</a></li>
+                <li><a href="https://www.nuget.org/profiles/forge-trust">NuGet</a></li>
+                <li><a href="https://github.com/forge-trust/AppSurface/blob/main/licensing.md">License</a></li>
+                <li><a href="https://github.com/forge-trust/AppSurface/blob/main/SECURITY.md">Security</a></li>
+                <li><a href="https://github.com/forge-trust/appsurface.dev">Site source</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

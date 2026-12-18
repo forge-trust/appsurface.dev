@@ -1,0 +1,98 @@
+name: Site
+
+# Builds appsurface.dev from public AppSurface packages and deploys it to GitHub Pages.
+# Every run is also a canary: it restores, builds, and exports with the pinned public release.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # AppSurface can send this after a release publishes a docs archive, so /docs picks it up without waiting.
+  repository_dispatch:
+    types: [appsurface-release-published]
+  # Refreshes /docs/next from AppSurface main and picks up new release archives.
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out AppSurface main for /docs/next
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: forge-trust/AppSurface
+          ref: main
+          path: .appsurface-source
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore tools and packages
+        run: |
+          dotnet tool restore
+          dotnet restore src/AppSurface.Site/AppSurface.Site.csproj
+
+      - name: Download released docs archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: eng/hydrate-release-docs.sh "$RUNNER_TEMP/docs-releases"
+
+      - name: Export static site
+        env:
+          AppSurfaceDocs__Versioning__CatalogPath: ${{ runner.temp }}/docs-releases/versions.json
+          AppSurfaceDocs__Source__RepositoryRoot: ${{ github.workspace }}/.appsurface-source
+          # The same harvest policy `appsurface docs export` uses for AppSurface (repo-root appsettings.json).
+          Site__DocsHarvestSettingsPath: ${{ github.workspace }}/.appsurface-source/appsettings.json
+          AppSurfaceDocs__Harvest__JavaScript__IncludeGlobs__0: Web/ForgeTrust.RazorWire/assets/contracts/razorwire-public-contracts.js
+          AppSurfaceDocs__Contributor__SourceRef: main
+          AppSurfaceDocs__Contributor__LastUpdatedMode: Git
+        run: |
+          dotnet tool run appsurface -- export \
+            --project src/AppSurface.Site/AppSurface.Site.csproj \
+            --output "$RUNNER_TEMP/site" \
+            --seeds deploy/seeds.txt \
+            --publish-root-extras deploy/publish-root-extras.yml \
+            --public-origin https://appsurface.dev
+
+      - name: Upload Pages artifact
+        if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/site
+          include-hidden-files: true
+
+  deploy:
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    needs: export
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

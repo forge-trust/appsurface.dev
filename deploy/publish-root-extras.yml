@@ -1,0 +1,6 @@
+# Deployment-owned files copied to the root of the Pages upload after export.
+# Sources resolve relative to this manifest. These are files, not routes: do not list pages here.
+version: 1
+extras:
+  - source: CNAME
+    publishPath: /CNAME
