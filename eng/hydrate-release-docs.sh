@@ -8,6 +8,8 @@
 #
 # The newest stable (non-prerelease) version becomes recommendedVersion, so /docs serves
 # released docs rather than main. Prereleases stay reachable at /docs/v/<version>.
+# The archives this script downloads are AppSurface documentation under AppSurface's license, not this
+# repository's MIT license. See README.md#license.
 set -euo pipefail
 
 output_root="${1:?usage: hydrate-release-docs.sh <output-root> [source-repo]}"

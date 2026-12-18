@@ -83,3 +83,19 @@ The composer's capability table lives in [`SiteCapabilities.cs`](src/AppSurface.
 renders the no-JavaScript default. [`wwwroot/js/site.js`](src/AppSurface.Site/wwwroot/js/site.js) re-renders it in the
 browser and must produce identical text. Package IDs and module types there are shown to readers as copyable code,
 so keep them exact.
+
+## License
+
+The code in this repository is under the [MIT License](LICENSE). Copy any of it into your own AppSurface site.
+MIT covers only the files in this repository. It does not cover:
+
+- **AppSurface itself.** The `ForgeTrust.AppSurface.*` packages and the `appsurface` CLI this site uses are under
+  [AppSurface's license](https://github.com/forge-trust/AppSurface/blob/main/LICENSE), the PolyForm Small Business
+  License. Copying this site gets you the site's code under MIT. Using AppSurface itself is still under AppSurface's
+  license.
+- **The documentation it serves.** `/docs`, `/docs/v/{version}` and `/docs/next` come from AppSurface's release
+  archives and its `main` branch at build time. They are not stored in this repository and stay under AppSurface's
+  license.
+- **Names and logos.** MIT does not grant trademark rights. "AppSurface", "Forge Trust" and the AppSurface logo
+  (`src/AppSurface.Site/wwwroot/branding/`) identify Forge Trust's official site. Replace them before publishing a
+  site of your own.
