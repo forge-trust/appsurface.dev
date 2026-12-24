@@ -1,8 +1,10 @@
 version: 2
 updates:
   # Bumps the pinned AppSurface release so this site canaries each public package version.
+  # Points at the project because Dependabot does not search subfolders. From there it walks up to
+  # Directory.Packages.props and .config/dotnet-tools.json, the only manifest path it reads.
   - package-ecosystem: nuget
-    directory: /
+    directory: /src/AppSurface.Site
     schedule:
       interval: daily
     groups:
