@@ -3,7 +3,7 @@
   "isRoot": true,
   "tools": {
     "forgetrust.appsurface.cli": {
-      "version": "0.2.0-preview.15",
+      "version": "0.2.0-preview.16",
       "commands": [
         "appsurface"
       ],

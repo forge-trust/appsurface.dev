@@ -71,11 +71,11 @@ also runs daily, so `/docs/next` follows AppSurface `main` and new release archi
 - **Pass settings as environment variables, not `--app-args`.** The CLI reads `--app-args --Some:Key=value` values
   that start with `--` as its own options and rejects them.
 - **Older docs archives need a recent Docs package.** Archives from 0.1.0 and 0.2.0-preview.11 link `/docs.html` and
-  `/css/site.gen.css` at the site root. AppSurface Docs rebases those into each mounted version starting with the
-  release after 0.2.0-preview.15. With 0.2.0-preview.15 or earlier, the export fails with `RWEXPORT003` and
+  `/css/site.gen.css` at the site root. AppSurface Docs rebases those into each mounted version starting with
+  0.2.0-preview.16. With 0.2.0-preview.15 or earlier, the export fails with `RWEXPORT003` and
   `RWEXPORT004` on every mounted release page.
 - **One AppSurface version.** `Directory.Packages.props` pins every AppSurface package through `AppSurfaceVersion`.
-  Keep `dotnet-tools.json` on the same version so the exporter matches the runtime.
+  Keep `.config/dotnet-tools.json` on the same version so the exporter matches the runtime.
 
 ## Editing the home page
 

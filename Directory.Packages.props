@@ -2,7 +2,7 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <!-- One AppSurface version for every package so this site canaries a coherent public release. -->
-    <AppSurfaceVersion>0.2.0-preview.15</AppSurfaceVersion>
+    <AppSurfaceVersion>0.2.0-preview.16</AppSurfaceVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="ForgeTrust.AppSurface.Docs" Version="$(AppSurfaceVersion)" />
